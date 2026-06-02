@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pawsome Pets | Moving Your World, Around the World — Dubai</title>
+  <meta name="description" content="Dubai's premier pet services: international relocation, luxury cattery, pet taxi & premium boutique in Emaar South. IPATA certified. Call +971 50 465 9127." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   '#1A0A3C',
+            surface:   '#2D1B4E',
+            purple:    '#6B3FA0',
+            'purple-md':'#8B5CC8',
+            'purple-lt':'#B28FE0',
+            'purple-pale':'#F0E8FF',
+            lavender:  '#EDE5FF',
+            cream:     '#FDFBFF',
+            'off-white':'#F7F4FB',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans:  ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #FDFBFF; color: #1A0A3C; overflow-x: hidden; }
+
+    /* ── Keyframes ── */
+    @keyframes fadeUp   { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes float    { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-12px); } }
+    @keyframes shimmer  { 0%{ background-position:-200% center; } 100%{ background-position:200% center; } }
+    @keyframes marquee  { 0%{ transform:translateX(0); } 100%{ transform:translateX(-50%); } }
+    @keyframes pulse-ring { 0%{ box-shadow:0 0 0 0 rgba(107,63,160,.5); } 70%{ box-shadow:0 0 0 16px rgba(107,63,160,0); } 100%{ box-shadow:0 0 0 0 rgba(107,63,160,0); } }
+    @keyframes pawFloat { 0%,100%{ opacity:.07; transform:rotate(-8deg) scale(1); } 50%{ opacity:.14; transform:rotate(6deg) scale(1.06); } }
+    @keyframes slideIn  { from{ transform:translateX(100%); opacity:0; } to{ transform:translateX(0); opacity:1; } }
+
+    .anim-float   { animation: float  5s ease-in-out infinite; }
+    .anim-pulse   { animation: pulse-ring 2.2s cubic-bezier(.36,.07,.19,.97) infinite; }
+    .paw-float    { animation: pawFloat 7s ease-in-out infinite; }
+    .marquee-track{ animation: marquee 30s linear infinite; }
+
+    /* ── Reveal ── */
+    .reveal       { opacity:0; transform:translateY(32px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal-l     { opacity:0; transform:translateX(-32px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal-r     { opacity:0; transform:translateX(32px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.in, .reveal-l.in, .reveal-r.in { opacity:1; transform:translate(0); }
+    .delay-1 { transition-delay:.1s; } .delay-2 { transition-delay:.2s; }
+    .delay-3 { transition-delay:.3s; } .delay-4 { transition-delay:.4s; }
+
+    /* ── Glass ── */
+    .glass-dark  { background:rgba(255,255,255,.07); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(255,255,255,.12); }
+    .glass-light { background:rgba(255,255,255,.80); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid rgba(107,63,160,.15); }
+    .glass-purple{ background:rgba(107,63,160,.12); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(107,63,160,.25); }
+
+    /* ── Shimmer text ── */
+    .shimmer-text {
+      background: linear-gradient(90deg, #6B3FA0 0%, #C9B8FF 30%, #8B5CC8 50%, #C9B8FF 70%, #6B3FA0 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: shimmer 3.5s linear infinite;
+    }
+
+    /* ── Hero ── */
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 70% 55% at 15% 50%, rgba(107,63,160,.18) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 40% at 85% 20%, rgba(139,92,200,.10) 0%, transparent 60%),
+        linear-gradient(155deg, #2D1B4E 0%, #1A0A3C 55%, #2D1B4E 100%);
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width:5px; }
+    ::-webkit-scrollbar-track { background:#1A0A3C; }
+    ::-webkit-scrollbar-thumb { background:#6B3FA0; border-radius:4px; }
+
+    /* ── Nav ── */
+    #navbar { transition: background .3s ease, box-shadow .3s ease; }
+    #navbar.scrolled { background:rgba(26,10,60,.93); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:0 4px 30px rgba(0,0,0,.4); }
+
+    /* ── Buttons ── */
+    .btn-purple {
+      background: linear-gradient(135deg, #6B3FA0 0%, #9B6DD4 50%, #6B3FA0 100%);
+      background-size: 200% auto;
+      transition: background-position .4s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .btn-purple:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(107,63,160,.5); }
+    .btn-purple:active { transform: translateY(0); }
+    .btn-outline { border: 2px solid rgba(107,63,160,.6); transition: all .2s ease; }
+    .btn-outline:hover { border-color: #6B3FA0; background: rgba(107,63,160,.08); }
+
+    /* ── Cards ── */
+    .service-card { transition: transform .3s ease, box-shadow .3s ease; cursor: pointer; }
+    .service-card:hover { transform: translateY(-7px); box-shadow: 0 20px 60px rgba(107,63,160,.18); }
+    .service-card:hover .card-img { transform: scale(1.04); }
+    .card-img { transition: transform .4s ease; }
+
+    /* ── Image ── */
+    .img-cover { object-fit: cover; width: 100%; height: 100%; }
+
+    input:focus { outline: 2px solid #6B3FA0; outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+  NAVBAR
+════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-4 py-3">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+
+    <!-- Real Logo -->
+    <a href="#" class="flex-shrink-0 cursor-pointer" aria-label="Pawsome Pets home">
+      <div class="bg-white rounded-xl px-3 py-1.5">
+        <img
+          src="https://static.wixstatic.com/media/77d6b2_ec59702853114dcbb604bfbf29e625b9~mv2.png"
+          alt="Pawsome Pets — Moving your world, around the world"
+          class="h-8 w-auto"
+        />
+      </div>
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-7">
+      <a href="#services" class="text-white/70 hover:text-white transition-colors text-sm font-medium tracking-wide cursor-pointer">Services</a>
+      <a href="#shop"     class="text-white/70 hover:text-white transition-colors text-sm font-medium tracking-wide cursor-pointer">Shop</a>
+      <a href="#pawtery"  class="text-white/70 hover:text-white transition-colors text-sm font-medium tracking-wide cursor-pointer">The Pawtery</a>
+      <a href="#about"    class="text-white/70 hover:text-white transition-colors text-sm font-medium tracking-wide cursor-pointer">Our Story</a>
+      <a href="#contact"  class="text-white/70 hover:text-white transition-colors text-sm font-medium tracking-wide cursor-pointer">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="tel:+971504659127" class="hidden sm:flex items-center gap-2 text-white/70 hover:text-white text-sm transition-colors cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+        +971 50 465 9127
+      </a>
+      <a href="#offer" class="btn-purple text-white font-semibold text-sm px-5 py-2.5 rounded-full cursor-pointer">
+        10% Off Today
+      </a>
+      <button id="menu-btn" class="md:hidden text-white cursor-pointer" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden mt-3 glass-dark rounded-2xl p-4 mx-2">
+    <div class="flex flex-col gap-2">
+      <a href="#services" class="text-white/80 hover:text-white text-sm py-2 px-3 rounded-lg hover:bg-white/5 cursor-pointer">Services</a>
+      <a href="#shop"     class="text-white/80 hover:text-white text-sm py-2 px-3 rounded-lg hover:bg-white/5 cursor-pointer">Shop</a>
+      <a href="#pawtery"  class="text-white/80 hover:text-white text-sm py-2 px-3 rounded-lg hover:bg-white/5 cursor-pointer">The Pawtery</a>
+      <a href="#about"    class="text-white/80 hover:text-white text-sm py-2 px-3 rounded-lg hover:bg-white/5 cursor-pointer">Our Story</a>
+      <a href="#contact"  class="text-white/80 hover:text-white text-sm py-2 px-3 rounded-lg hover:bg-white/5 cursor-pointer">Contact</a>
+      <a href="tel:+971504659127" class="text-purple-lt text-sm py-2 px-3 font-semibold">+971 50 465 9127</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+  HERO
+════════════════════════════════════════ -->
+<section class="hero-bg min-h-screen flex items-center relative overflow-hidden pt-20">
+
+  <!-- Decorative paws -->
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <svg class="absolute top-20 right-[8%] w-52 h-52 text-purple-md paw-float" viewBox="0 0 100 100" fill="currentColor" style="opacity:.06; animation-delay:0s">
+      <ellipse cx="22" cy="30" rx="8" ry="10"/><ellipse cx="40" cy="22" rx="8" ry="10"/><ellipse cx="58" cy="22" rx="8" ry="10"/><ellipse cx="76" cy="30" rx="8" ry="10"/>
+      <path d="M49 42c-14 0-24 10-20 24 2 7.2 7.2 14 12.8 17.2 4 2.4 10.4 2.4 14.4 0C61.8 80 67 73.2 69 66c4-14-6-24-20-24z"/>
+    </svg>
+    <svg class="absolute bottom-20 left-[4%] w-36 h-36 text-purple paw-float" viewBox="0 0 100 100" fill="currentColor" style="opacity:.06; animation-delay:2.5s">
+      <ellipse cx="22" cy="30" rx="8" ry="10"/><ellipse cx="40" cy="22" rx="8" ry="10"/><ellipse cx="58" cy="22" rx="8" ry="10"/><ellipse cx="76" cy="30" rx="8" ry="10"/>
+      <path d="M49 42c-14 0-24 10-20 24 2 7.2 7.2 14 12.8 17.2 4 2.4 10.4 2.4 14.4 0C61.8 80 67 73.2 69 66c4-14-6-24-20-24z"/>
+    </svg>
+    <div class="absolute top-1/3 left-[8%] w-80 h-80 rounded-full" style="background:radial-gradient(circle, rgba(107,63,160,.09) 0%, transparent 70%);"></div>
+    <div class="absolute bottom-1/4 right-[10%] w-96 h-96 rounded-full" style="background:radial-gradient(circle, rgba(139,92,200,.07) 0%, transparent 70%);"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+      <!-- Left -->
+      <div>
+        <!-- IPATA badge -->
+        <div class="inline-flex items-center gap-2 glass-purple rounded-full px-4 py-2 mb-6" style="animation: fadeUp .6s ease both;">
+          <span class="w-2 h-2 rounded-full bg-purple-lt anim-pulse"></span>
+          <span class="text-purple-lt text-xs font-semibold tracking-widest uppercase">IPATA Certified · Dubai, UAE</span>
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-[4.2rem] font-bold text-white leading-[1.06] mb-6" style="animation: fadeUp .7s .1s ease both;">
+          Moving Your<br/>
+          <span class="shimmer-text">World,</span><br/>
+          Around the World
+        </h1>
+
+        <p class="text-white/60 text-lg leading-relaxed max-w-lg mb-8 font-light" style="animation: fadeUp .7s .2s ease both;">
+          International pet relocation · Luxury cattery · Pet taxi · Premium pet boutique. Dubai's most trusted name in complete pet care, since day one.
+        </p>
+
+        <!-- CTA row -->
+        <div class="flex flex-wrap gap-3 mb-10" style="animation: fadeUp .7s .3s ease both;">
+          <a href="#services" class="btn-purple text-white font-semibold px-7 py-3.5 rounded-full cursor-pointer text-sm">
+            Explore Services
+          </a>
+          <a href="tel:+971504659127" class="btn-outline text-white font-semibold px-7 py-3.5 rounded-full cursor-pointer text-sm flex items-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+            Call Us Now
+          </a>
+        </div>
+
+        <!-- Lead magnet box -->
+        <div id="offer" class="glass-dark rounded-2xl p-5" style="border:1px solid rgba(107,63,160,.3); animation: fadeUp .7s .4s ease both;">
+          <div class="flex items-center gap-2 mb-2.5">
+            <svg class="w-5 h-5 text-purple-lt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+            <span class="text-purple-lt font-semibold text-xs tracking-widest uppercase">Shop Offer — Emaar South</span>
+          </div>
+          <p class="text-white font-serif text-xl font-semibold mb-4">Get <span class="shimmer-text font-bold text-2xl">10% Off</span> Your First In-Store Purchase</p>
+          <form class="flex flex-col sm:flex-row gap-3" onsubmit="handleSignup(event)">
+            <input type="email" placeholder="Your email address" required aria-label="Email for 10% discount"
+              class="flex-1 bg-white/10 border border-white/20 text-white placeholder-white/40 rounded-xl px-4 py-3 text-sm focus:border-purple-lt transition-colors duration-200"/>
+            <button type="submit" class="btn-purple text-white font-bold text-sm px-6 py-3 rounded-xl whitespace-nowrap cursor-pointer">
+              Claim 10% Off
+            </button>
+          </form>
+          <p class="text-white/28 text-xs mt-2.5">Valid in-store · Emaar South boutique only · No spam, unsubscribe anytime</p>
+        </div>
+      </div>
+
+      <!-- Right: Real images collage -->
+      <div class="relative flex justify-center lg:justify-end" style="animation: fadeUp .8s .3s ease both;">
+        <div class="relative w-full max-w-md">
+
+          <!-- Main hero image — van -->
+          <div class="rounded-3xl overflow-hidden anim-float" style="border:1px solid rgba(107,63,160,.25); box-shadow:0 24px 80px rgba(107,63,160,.22); height:320px;">
+            <img
+              src="https://static.wixstatic.com/media/77d6b2_5f2f71b0f0d44be2ac289a6a0e639f33~mv2.jpeg"
+              alt="Pawsome Pets branded van — international pet relocation Dubai"
+              class="img-cover"
+              loading="eager"
+            />
+            <!-- Overlay gradient for text -->
+            <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(to top, rgba(26,10,60,.7) 0%, transparent 50%);"></div>
+            <div class="absolute bottom-5 left-5">
+              <p class="text-white font-serif font-semibold text-lg">Door-to-Door, Worldwide</p>
+              <p class="text-white/60 text-xs mt-0.5">Certified international pet transport</p>
+            </div>
+          </div>
+
+          <!-- Floating card: cattery -->
+          <div class="absolute -bottom-6 -left-6 glass-dark rounded-2xl overflow-hidden" style="border:1px solid rgba(107,63,160,.3); width:150px; height:150px; box-shadow:0 12px 40px rgba(0,0,0,.4);">
+            <img
+              src="https://static.wixstatic.com/media/77d6b2_be715df5cb8f426b800a8cd4b2318dc4~mv2.jpeg"
+              alt="The Pawtery — luxury cat hotel Dubai"
+              class="img-cover"
+              loading="lazy"
+            />
+            <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(26,10,60,.65) 0%, transparent 55%);"></div>
+            <p class="absolute bottom-2.5 left-2.5 text-white text-xs font-semibold">The Pawtery</p>
+          </div>
+
+          <!-- Floating card: relaxing cat -->
+          <div class="absolute -top-6 -right-4 glass-dark rounded-2xl overflow-hidden" style="border:1px solid rgba(107,63,160,.25); width:130px; height:120px; box-shadow:0 12px 40px rgba(0,0,0,.35); animation: float 5s 1s ease-in-out infinite;">
+            <img
+              src="https://static.wixstatic.com/media/77d6b2_288e4c152da84ec980d77e9d338161f1~mv2.jpeg"
+              alt="Happy cat relaxing at Pawsome Pets"
+              class="img-cover"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Badge: IPATA -->
+          <div class="absolute top-4 left-4 glass-purple rounded-xl px-3 py-2">
+            <p class="text-white text-xs font-bold">IPATA</p>
+            <p class="text-purple-lt text-xs">Certified</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom wave -->
+  <div class="absolute bottom-0 left-0 right-0" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-16">
+      <path d="M0 80L1440 80L1440 40C1200 80 960 10 720 40C480 70 240 0 0 40L0 80Z" fill="#FDFBFF"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+  MARQUEE TRUST BAR
+════════════════════════════════════════ -->
+<section class="bg-cream py-7 overflow-hidden border-b border-purple/10" aria-label="Key credentials">
+  <div class="flex">
+    <div class="marquee-track flex items-center gap-10 whitespace-nowrap">
+      <!-- Set A -->
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span class="text-surface/70 font-medium text-sm">IPATA Certified</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><span class="text-surface/70 font-medium text-sm">Relocation To & From UAE</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="text-surface/70 font-medium text-sm">Luxury Pawtery Cattery</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span class="text-surface/70 font-medium text-sm">Specialist Pet Taxi Dubai</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="text-surface/70 font-medium text-sm">Boutique · Emaar South</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="text-surface/70 font-medium text-sm">Animal Welfare Donors</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="text-surface/70 font-medium text-sm">DED Licensed · MOCCAE Approved</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <!-- Set B (clone for seamless loop) -->
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span class="text-surface/70 font-medium text-sm">IPATA Certified</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><span class="text-surface/70 font-medium text-sm">Relocation To & From UAE</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span class="text-surface/70 font-medium text-sm">Luxury Pawtery Cattery</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span class="text-surface/70 font-medium text-sm">Specialist Pet Taxi Dubai</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="text-surface/70 font-medium text-sm">Boutique · Emaar South</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="text-surface/70 font-medium text-sm">Animal Welfare Donors</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+      <div class="flex items-center gap-2.5"><svg class="w-4 h-4 text-purple flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="text-surface/70 font-medium text-sm">DED Licensed · MOCCAE Approved</span></div>
+      <span class="text-purple/30 text-xl">✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+  SERVICES
+════════════════════════════════════════ -->
+<section id="services" class="py-24 px-4 sm:px-6 lg:px-8 bg-cream">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-16 reveal">
+      <div class="inline-flex items-center gap-2 bg-purple/10 text-purple rounded-full px-4 py-1.5 text-xs font-semibold tracking-widest uppercase mb-4">What We Do</div>
+      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-primary mb-4">Complete Pet Care,<br/>Under One Paw</h2>
+      <p class="text-surface/60 text-lg max-w-xl mx-auto leading-relaxed font-light">From international relocations to afternoon naps at our luxury cattery — we handle every chapter of your pet's life.</p>
+    </div>
+
+    <!-- Services grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Relocation -->
+      <article class="service-card glass-light rounded-3xl overflow-hidden reveal delay-1">
+        <div class="relative h-44 overflow-hidden">
+          <img src="https://static.wixstatic.com/media/77d6b2_5f2f71b0f0d44be2ac289a6a0e639f33~mv2.jpeg"
+            alt="Pawsome Pets relocation van" class="img-cover card-img" loading="lazy"/>
+          <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(26,10,60,.65) 0%,transparent 55%);"></div>
+          <div class="absolute top-3 right-3 bg-purple text-white text-xs font-bold rounded-full px-2.5 py-1">IPATA</div>
+        </div>
+        <div class="p-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(107,63,160,.1); border:1px solid rgba(107,63,160,.2);">
+            <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <h3 class="font-serif font-semibold text-primary text-lg mb-1.5">Pet Relocation</h3>
+          <p class="text-surface/60 text-sm leading-relaxed">International & domestic door-to-door transport. Dogs, cats, birds, reptiles — to or from the UAE.</p>
+          <a href="#contact" class="inline-flex items-center gap-1 text-purple text-xs font-semibold mt-3 cursor-pointer hover:underline">Get a Quote →</a>
+        </div>
+      </article>
+
+      <!-- Pet Taxi -->
+      <article class="service-card glass-light rounded-3xl overflow-hidden reveal delay-2">
+        <div class="relative h-44 overflow-hidden" style="background:linear-gradient(135deg, #2D1B4E, #1A0A3C);">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <svg class="w-28 h-28 text-purple opacity-20" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+              <ellipse cx="22" cy="30" rx="8" ry="10"/><ellipse cx="40" cy="22" rx="8" ry="10"/><ellipse cx="58" cy="22" rx="8" ry="10"/><ellipse cx="76" cy="30" rx="8" ry="10"/>
+              <path d="M49 42c-14 0-24 10-20 24 2 7.2 7.2 14 12.8 17.2 4 2.4 10.4 2.4 14.4 0C61.8 80 67 73.2 69 66c4-14-6-24-20-24z"/>
+            </svg>
+            <svg class="absolute w-16 h-16 text-purple-lt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(107,63,160,.1); border:1px solid rgba(107,63,160,.2);">
+            <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3 class="font-serif font-semibold text-primary text-lg mb-1.5">Pet Taxi</h3>
+          <p class="text-surface/60 text-sm leading-relaxed">Specialist climate-controlled vehicles. Vet trips, airport runs, staycation transfers — safe & stress-free.</p>
+          <a href="#contact" class="inline-flex items-center gap-1 text-purple text-xs font-semibold mt-3 cursor-pointer hover:underline">Book a Ride →</a>
+        </div>
+      </article>
+
+      <!-- Pawtery -->
+      <article class="service-card glass-light rounded-3xl overflow-hidden reveal delay-3">
+        <div class="relative h-44 overflow-hidden">
+          <img src="https://static.wixstatic.com/media/77d6b2_be715df5cb8f426b800a8cd4b2318dc4~mv2.jpeg"
+            alt="The Pawtery luxury cat hotel" class="img-cover card-img" loading="lazy"/>
+          <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(26,10,60,.65) 0%,transparent 55%);"></div>
+          <div class="absolute top-3 right-3 bg-purple-md text-white text-xs font-bold rounded-full px-2.5 py-1">Luxury</div>
+        </div>
+        <div class="p-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(107,63,160,.1); border:1px solid rgba(107,63,160,.2);">
+            <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 class="font-serif font-semibold text-primary text-lg mb-1.5">The Pawtery</h3>
+          <p class="text-surface/60 text-sm leading-relaxed">Dubai's luxury cat hotel. Spacious suites, playtime, room service and spa treatments for your feline royalty.</p>
+          <a href="#pawtery" class="inline-flex items-center gap-1 text-purple text-xs font-semibold mt-3 cursor-pointer hover:underline">See Suites →</a>
+        </div>
+      </article>
+
+      <!-- Shop -->
+      <article class="service-card glass-light rounded-3xl overflow-hidden reveal delay-4">
+        <div class="relative h-44 overflow-hidden" style="background:linear-gradient(135deg, #3D2060, #2D1B4E);">
+          <div class="absolute inset-0 flex items-center justify-center">
+            <img src="https://static.wixstatic.com/media/77d6b2_dbdc41047a7f4de697898361fcc0f96a~mv2.png"
+              alt="Pet icon" class="w-24 h-24 opacity-30" loading="lazy"/>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(107,63,160,.1); border:1px solid rgba(107,63,160,.2);">
+            <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <h3 class="font-serif font-semibold text-primary text-lg mb-1.5">Premium Boutique</h3>
+          <p class="text-surface/60 text-sm leading-relaxed">Premium food, toys, bedding, supplements & accessories — curated with love. Emaar South, 10AM–10PM.</p>
+          <a href="#shop" class="inline-flex items-center gap-1 text-purple text-xs font-semibold mt-3 cursor-pointer hover:underline">Shop Now →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+  THE PAWTERY — LUXURY CATTERY
+════════════════════════════════════════ -->
+<section id="pawtery" class="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden" style="background:linear-gradient(155deg, #2D1B4E 0%, #1A0A3C 55%, #2D1B4E 100%);">
+
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <svg class="absolute top-10 right-10 w-56 h-56 text-purple-md paw-float" viewBox="0 0 100 100" fill="currentColor" style="opacity:.05">
+      <ellipse cx="22" cy="30" rx="8" ry="10"/><ellipse cx="40" cy="22" rx="8" ry="10"/><ellipse cx="58" cy="22" rx="8" ry="10"/><ellipse cx="76" cy="30" rx="8" ry="10"/>
+      <path d="M49 42c-14 0-24 10-20 24 2 7.2 7.2 14 12.8 17.2 4 2.4 10.4 2.4 14.4 0C61.8 80 67 73.2 69 66c4-14-6-24-20-24z"/>
+    </svg>
+    <div class="absolute bottom-0 left-0 right-0 h-px" style="background:linear-gradient(90deg, transparent, rgba(107,63,160,.4), transparent);"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- Left: Images -->
+      <div class="reveal-l">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-2xl overflow-hidden" style="height:220px;">
+            <img src="https://static.wixstatic.com/media/77d6b2_be715df5cb8f426b800a8cd4b2318dc4~mv2.jpeg"
+              alt="Cat in The Pawtery suite" class="img-cover" loading="lazy"/>
+          </div>
+          <div class="rounded-2xl overflow-hidden" style="height:220px;">
+            <img src="https://static.wixstatic.com/media/77d6b2_288e4c152da84ec980d77e9d338161f1~mv2.jpeg"
+              alt="Happy cat relaxing" class="img-cover" loading="lazy"/>
+          </div>
+          <!-- Stats below images -->
+          <div class="glass-dark rounded-2xl p-4 text-center" style="border:1px solid rgba(107,63,160,.2);">
+            <p class="shimmer-text font-serif text-4xl font-bold">5★</p>
+            <p class="text-white/50 text-xs mt-1">Luxury suites</p>
+          </div>
+          <div class="glass-dark rounded-2xl p-4 text-center" style="border:1px solid rgba(107,63,160,.2);">
+            <p class="shimmer-text font-serif text-4xl font-bold">24/7</p>
+            <p class="text-white/50 text-xs mt-1">Care & monitoring</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Text -->
+      <div class="reveal-r">
+        <div class="inline-flex items-center gap-2 glass-purple rounded-full px-4 py-1.5 text-xs font-semibold tracking-widest uppercase text-purple-lt mb-5">
+          <span class="w-2 h-2 rounded-full bg-purple-lt anim-pulse"></span>
+          The Pawtery — Luxury Cattery
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-5 leading-tight">
+          Your Cat's Home<br/>Away From Home —<br/><span class="shimmer-text">In Pure Luxury</span>
+        </h2>
+        <p class="text-white/55 text-base leading-relaxed mb-5 font-light">
+          The Pawtery is Dubai's premier cat hotel. Our spacious, individually designed suites are crafted for comfort, enrichment and calm — so your cat thrives, not just survives.
+        </p>
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 text-white/70 text-sm">
+            <div class="w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center" style="background:rgba(107,63,160,.3);">
+              <svg class="w-3 h-3 text-purple-lt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Spacious private suites with cozy bedding & enrichment toys
+          </li>
+          <li class="flex items-center gap-3 text-white/70 text-sm">
+            <div class="w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center" style="background:rgba(107,63,160,.3);">
+              <svg class="w-3 h-3 text-purple-lt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Room service — your cat's preferred food, on their schedule
+          </li>
+          <li class="flex items-center gap-3 text-white/70 text-sm">
+            <div class="w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center" style="background:rgba(107,63,160,.3);">
+              <svg class="w-3 h-3 text-purple-lt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Spa treatments, playtime & dedicated attention
+          </li>
+          <li class="flex items-center gap-3 text-white/70 text-sm">
+            <div class="w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center" style="background:rgba(107,63,160,.3);">
+              <svg class="w-3 h-3 text-purple-lt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Dog boarding via vetted partner facilities in Dubai & worldwide
+          </li>
+          <li class="flex items-center gap-3 text-white/70 text-sm">
+            <div class="w-5 h-5 rounded-full flex-shrink-0 flex items-center justify-center" style="background:rgba(107,63,160,.3);">
+              <svg class="w-3 h-3 text-purple-lt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Pet taxi included for transfers to and from The Pawtery
+          </li>
+        </ul>
+        <div class="flex flex-wrap gap-3">
+          <a href="tel:+971504679127" class="btn-purple text-white font-semibold px-6 py-3 rounded-xl cursor-pointer text-sm">
+            Book a Suite · +971 50 467 9127
+          </a>
+          <a href="mailto:yourworld@pawsomepets.ae" class="btn-outline text-white/80 font-medium px-6 py-3 rounded-xl cursor-pointer text-sm">
+            Email Us
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+  SHOP / BOUTIQUE
+════════════════════════════════════════ -->
+<section id="shop" class="bg-off-white py-24 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="grid lg:grid-cols-2 gap-14 items-start">
+
+      <div class="reveal-l">
+        <div class="inline-flex items-center gap-2 bg-purple/10 text-purple rounded-full px-4 py-1.5 text-xs font-semibold tracking-widest uppercase mb-5">Premium Boutique · Emaar South</div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-primary mb-5 leading-tight">
+          Everything Your Pet<br/><span style="color:#6B3FA0">Could Dream Of</span>
+        </h2>
+        <p class="text-surface/60 text-base leading-relaxed mb-8 font-light">
+          Walk into our beautifully curated boutique in South Village, Emaar South. Every product is handpicked with expert knowledge and genuine love. Premium nutrition, luxurious accessories and all the gourmet treats they deserve.
+        </p>
+
+        <!-- Hours + offer -->
+        <div class="bg-white rounded-2xl p-5 mb-5" style="border:1px solid rgba(107,63,160,.12); box-shadow:0 4px 20px rgba(107,63,160,.08);">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:rgba(107,63,160,.1); border:1px solid rgba(107,63,160,.2);">
+                <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <p class="font-semibold text-primary text-sm">Open Daily · 10 AM – 10 PM</p>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span class="text-emerald-600 text-xs font-medium">Open Right Now</span>
+                </div>
+              </div>
+            </div>
+            <span class="bg-purple/10 text-purple font-bold text-sm rounded-full px-4 py-1.5">10% Off First Visit</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5" style="border:1px solid rgba(107,63,160,.12); box-shadow:0 4px 20px rgba(107,63,160,.08);">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(107,63,160,.1); border:1px solid rgba(107,63,160,.2);">
+              <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <p class="font-semibold text-primary text-sm">GF 09 · South Village · Emaar South</p>
+              <p class="text-surface/55 text-xs mt-0.5">Dubai World Central · Dubai, UAE</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product grid -->
+      <div class="grid grid-cols-2 gap-4 reveal-r">
+        <div class="bg-white rounded-2xl p-5 reveal delay-1" style="border:1px solid rgba(107,63,160,.1); box-shadow:0 2px 16px rgba(107,63,160,.07);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(107,63,160,.08); border:1px solid rgba(107,63,160,.15);">
+            <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3 class="font-serif font-semibold text-primary text-base mb-1">Premium Food</h3>
+          <p class="text-surface/55 text-xs leading-relaxed">Vet-approved nutrition for dogs, cats & all breeds</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 reveal delay-2" style="border:1px solid rgba(107,63,160,.1); box-shadow:0 2px 16px rgba(107,63,160,.07);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(107,63,160,.08); border:1px solid rgba(107,63,160,.15);">
+            <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          </div>
+          <h3 class="font-serif font-semibold text-primary text-base mb-1">Toys & Games</h3>
+          <p class="text-surface/55 text-xs leading-relaxed">Interactive, plush & enrichment toys to keep them sharp</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 reveal delay-2" style="border:1px solid rgba(107,63,160,.1); box-shadow:0 2px 16px rgba(107,63,160,.07);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(107,63,160,.08); border:1px solid rgba(107,63,160,.15);">
+            <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <h3 class="font-serif font-semibold text-primary text-base mb-1">Health & Wellness</h3>
+          <p class="text-surface/55 text-xs leading-relaxed">Supplements, vitamins & probiotics for optimal health</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 reveal delay-3" style="border:1px solid rgba(107,63,160,.1); box-shadow:0 2px 16px rgba(107,63,160,.07);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(107,63,160,.08); border:1px solid rgba(107,63,160,.15);">
+            <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" y1="9" x2="6" y2="21"/></svg>
+          </div>
+          <h3 class="font-serif font-semibold text-primary text-base mb-1">Accessories</h3>
+          <p class="text-surface/55 text-xs leading-relaxed">Leashes, harnesses, beds, travel crates & more</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 reveal delay-3" style="border:1px solid rgba(107,63,160,.1); box-shadow:0 2px 16px rgba(107,63,160,.07);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(107,63,160,.08); border:1px solid rgba(107,63,160,.15);">
+            <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5c0 5-5 13-5 13S7 12 7 7a5 5 0 0 1 5-5z"/><circle cx="12" cy="7" r="2"/></svg>
+          </div>
+          <h3 class="font-serif font-semibold text-primary text-base mb-1">Gourmet Treats</h3>
+          <p class="text-surface/55 text-xs leading-relaxed">Natural, grain-free artisanal treats they'll obsess over</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 reveal delay-4" style="border:1px solid rgba(107,63,160,.1); box-shadow:0 2px 16px rgba(107,63,160,.07); opacity:.9">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(107,63,160,.08); border:1px solid rgba(107,63,160,.15);">
+            <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M17 8C8 10 5.9 16.17 3.82 19.5c-.64 1.05-.14 2.41 1.03 2.7C6 22.56 7.5 22 8.5 21L12 18"/><path d="m12 18-1.5-1.5"/></svg>
+          </div>
+          <h3 class="font-serif font-semibold text-primary text-base mb-1">Grooming <span class="text-purple text-xs font-sans">Soon</span></h3>
+          <p class="text-surface/55 text-xs leading-relaxed">Professional grooming coming soon — join the waitlist</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+  ABOUT / OUR STORY
+════════════════════════════════════════ -->
+<section id="about" class="py-24 px-4 sm:px-6 lg:px-8 bg-cream">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- Right text first on mobile, left on lg -->
+      <div class="reveal-l order-2 lg:order-1">
+        <div class="inline-flex items-center gap-2 bg-purple/10 text-purple rounded-full px-4 py-1.5 text-xs font-semibold tracking-widest uppercase mb-5">Who We Are</div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-primary mb-5 leading-tight">
+          Simply Put —<br/>We Move Your<br/><span class="shimmer-text">World Around<br/>the World</span>
+        </h2>
+        <p class="text-surface/60 text-base leading-relaxed mb-5 font-light">
+          Pawsome Pets LLC was founded on a simple truth: your pet is your family. When you move, they move. When you travel, they need the safest, most comfortable experience possible — and that's exactly what we deliver.
+        </p>
+        <p class="text-surface/60 text-base leading-relaxed mb-8 font-light">
+          IPATA-certified and fully licensed by Dubai's DED and MOCCAE, we handle every detail of your pet's journey — from paperwork to pick-up, from suites to stopovers. And we give back: we donate monthly to animal welfare and provide free crates to rescues.
+        </p>
+
+        <!-- Certifications / Licenses -->
+        <div class="bg-white rounded-2xl p-5 mb-5" style="border:1px solid rgba(107,63,160,.12); box-shadow:0 4px 20px rgba(107,63,160,.06);">
+          <p class="text-primary font-semibold text-sm mb-3">Licensed & Certified</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-purple/8 text-purple text-xs font-medium rounded-full px-3 py-1.5 border border-purple/15">IPATA Member</span>
+            <span class="bg-purple/8 text-purple text-xs font-medium rounded-full px-3 py-1.5 border border-purple/15">DED 912211</span>
+            <span class="bg-purple/8 text-purple text-xs font-medium rounded-full px-3 py-1.5 border border-purple/15">TRN 100471064400003</span>
+            <span class="bg-purple/8 text-purple text-xs font-medium rounded-full px-3 py-1.5 border border-purple/15">MOCCAE DXB-AWD-04-1625641</span>
+          </div>
+        </div>
+
+        <!-- Giving back -->
+        <div class="flex items-start gap-4 bg-white rounded-2xl p-5" style="border:1px solid rgba(107,63,160,.12); box-shadow:0 4px 20px rgba(107,63,160,.06);">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(107,63,160,.1); border:1px solid rgba(107,63,160,.2);">
+            <svg class="w-5 h-5 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div>
+            <p class="font-semibold text-primary text-sm mb-0.5">Paw It Forward</p>
+            <p class="text-surface/55 text-xs leading-relaxed">Monthly donations to animal welfare. Free crates for rescue organisations. Rescue animals relocated at no charge.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Image collage -->
+      <div class="reveal-r order-1 lg:order-2">
+        <div class="relative">
+          <!-- Main large image -->
+          <div class="rounded-3xl overflow-hidden" style="height:350px; box-shadow:0 20px 60px rgba(107,63,160,.2);">
+            <img src="https://static.wixstatic.com/media/77d6b2_5f2f71b0f0d44be2ac289a6a0e639f33~mv2.jpeg"
+              alt="Pawsome Pets branded van in Dubai" class="img-cover" loading="lazy"/>
+          </div>
+          <!-- Quote overlay -->
+          <div class="absolute bottom-6 left-6 right-6 glass-dark rounded-2xl p-4" style="border:1px solid rgba(107,63,160,.3);">
+            <svg class="w-6 h-6 text-purple-lt mb-2 opacity-70" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M11.3 6.3C9.7 7.9 9 9.7 9 12v6H3v-6c0-3.6 1.4-6.8 4.2-9.6L11.3 6.3zM22.3 6.3C20.7 7.9 20 9.7 20 12v6h-6v-6c0-3.6 1.4-6.8 4.2-9.6L22.3 6.3z"/>
+            </svg>
+            <p class="text-white/80 text-sm font-serif italic leading-relaxed">"Pets are family. Every relocation, every overnight stay, every product we stock — it all comes from that truth."</p>
+            <p class="text-purple-lt text-xs font-semibold mt-2">— Pawsome Pets Team</p>
+          </div>
+          <!-- Floating membership badge -->
+          <div class="absolute -top-4 -right-4 glass-light rounded-2xl p-3 text-center anim-float" style="animation-delay:.5s; border:1px solid rgba(107,63,160,.2); box-shadow:0 8px 30px rgba(107,63,160,.15);">
+            <img src="https://static.wixstatic.com/media/77d6b2_8914544c939446ec929055ddc8eb4c59~mv2.png"
+              alt="Pawsome Pets memberships and certifications" class="h-10 w-auto" loading="lazy"/>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+  LEAD MAGNET FULL BANNER
+════════════════════════════════════════ -->
+<section class="py-20 px-4 sm:px-6 lg:px-8 bg-off-white">
+  <div class="max-w-4xl mx-auto reveal">
+    <div class="rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden" style="background:linear-gradient(155deg, #2D1B4E 0%, #1A0A3C 50%, #2D1B4E 100%); border:1px solid rgba(107,63,160,.3);">
+
+      <div class="absolute inset-0 pointer-events-none" aria-hidden="true" style="background:radial-gradient(ellipse at 50% 0%, rgba(107,63,160,.2) 0%, transparent 60%);"></div>
+      <svg class="absolute right-8 bottom-6 w-32 h-32 text-purple paw-float" viewBox="0 0 100 100" fill="currentColor" style="opacity:.06" aria-hidden="true">
+        <ellipse cx="22" cy="30" rx="8" ry="10"/><ellipse cx="40" cy="22" rx="8" ry="10"/><ellipse cx="58" cy="22" rx="8" ry="10"/><ellipse cx="76" cy="30" rx="8" ry="10"/>
+        <path d="M49 42c-14 0-24 10-20 24 2 7.2 7.2 14 12.8 17.2 4 2.4 10.4 2.4 14.4 0C61.8 80 67 73.2 69 66c4-14-6-24-20-24z"/>
+      </svg>
+
+      <div class="relative z-10">
+        <div class="inline-flex items-center gap-2 glass-purple rounded-full px-5 py-2 mb-5">
+          <span class="w-2 h-2 rounded-full bg-purple-lt anim-pulse"></span>
+          <span class="text-purple-lt text-xs font-bold tracking-widest uppercase">Boutique Exclusive</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-white mb-4">
+          Join Our Pack &<br/>Save <span class="shimmer-text">10%</span> Today
+        </h2>
+        <p class="text-white/50 text-base max-w-lg mx-auto leading-relaxed mb-8">
+          Sign up for expert pet care tips, first access to new arrivals, and your 10% discount valid at our Emaar South boutique.
+        </p>
+        <form class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onsubmit="handleSignup(event)">
+          <input type="email" placeholder="Enter your email" required aria-label="Email for 10% off"
+            class="flex-1 bg-white/10 border border-white/20 text-white placeholder-white/35 rounded-xl px-4 py-3.5 text-sm focus:border-purple-lt transition-colors duration-200"/>
+          <button type="submit" class="btn-purple text-white font-bold text-sm px-7 py-3.5 rounded-xl whitespace-nowrap cursor-pointer">
+            Get 10% Off
+          </button>
+        </form>
+        <p class="text-white/25 text-xs mt-3">One-time in-store discount · Loyalty rewards from first visit</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+  CONTACT
+════════════════════════════════════════ -->
+<section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 bg-cream">
+  <div class="max-w-7xl mx-auto">
+
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-2 bg-purple/10 text-purple rounded-full px-4 py-1.5 text-xs font-semibold tracking-widest uppercase mb-4">Get In Touch</div>
+      <h2 class="font-serif text-4xl sm:text-5xl font-bold text-primary">Ready to Move<br/>Your World?</h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Relocation phone -->
+      <a href="tel:+971504659127" class="bg-white rounded-2xl p-6 text-center cursor-pointer reveal delay-1 hover:shadow-lg transition-shadow duration-200" style="border:1px solid rgba(107,63,160,.12); box-shadow:0 2px 16px rgba(107,63,160,.07);">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(107,63,160,.1); border:1px solid rgba(107,63,160,.2);">
+          <svg class="w-6 h-6 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+        </div>
+        <p class="text-surface/50 text-xs font-semibold uppercase tracking-wide mb-1">Relocation</p>
+        <p class="text-primary font-semibold text-base">+971 50 465 9127</p>
+      </a>
+
+      <!-- Staycation phone -->
+      <a href="tel:+971504679127" class="bg-white rounded-2xl p-6 text-center cursor-pointer reveal delay-2 hover:shadow-lg transition-shadow duration-200" style="border:1px solid rgba(107,63,160,.12); box-shadow:0 2px 16px rgba(107,63,160,.07);">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(107,63,160,.1); border:1px solid rgba(107,63,160,.2);">
+          <svg class="w-6 h-6 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <p class="text-surface/50 text-xs font-semibold uppercase tracking-wide mb-1">Staycation / Pawtery</p>
+        <p class="text-primary font-semibold text-base">+971 50 467 9127</p>
+      </a>
+
+      <!-- Email -->
+      <a href="mailto:yourworld@pawsomepets.ae" class="bg-white rounded-2xl p-6 text-center cursor-pointer reveal delay-3 hover:shadow-lg transition-shadow duration-200" style="border:1px solid rgba(107,63,160,.12); box-shadow:0 2px 16px rgba(107,63,160,.07);">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(107,63,160,.1); border:1px solid rgba(107,63,160,.2);">
+          <svg class="w-6 h-6 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <p class="text-surface/50 text-xs font-semibold uppercase tracking-wide mb-1">Email</p>
+        <p class="text-purple font-semibold text-sm">yourworld@pawsomepets.ae</p>
+      </a>
+
+      <!-- Address -->
+      <div class="bg-white rounded-2xl p-6 text-center reveal delay-4" style="border:1px solid rgba(107,63,160,.12); box-shadow:0 2px 16px rgba(107,63,160,.07);">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(107,63,160,.1); border:1px solid rgba(107,63,160,.2);">
+          <svg class="w-6 h-6 text-purple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <p class="text-surface/50 text-xs font-semibold uppercase tracking-wide mb-1">Boutique</p>
+        <p class="text-primary font-semibold text-sm">GF 09 · South Village<br/>Emaar South · Dubai</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+  INSTAGRAM / SOCIAL
+════════════════════════════════════════ -->
+<section class="py-20 px-4 sm:px-6 lg:px-8" style="background:linear-gradient(155deg, #1A0A3C 0%, #2D1B4E 100%);">
+  <div class="max-w-3xl mx-auto text-center reveal">
+    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-6 btn-purple" aria-hidden="true">
+      <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      </svg>
+    </div>
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mb-3">Follow Our Pack</h2>
+    <p class="text-white/45 text-base mb-7">Real stories, adorable moments, and behind-the-scenes of Dubai's most loving pet family.</p>
+    <div class="flex flex-wrap gap-3 justify-center">
+      <a href="https://instagram.com/pawsomepetsuae" target="_blank" rel="noopener noreferrer"
+        class="btn-purple text-white font-bold px-7 py-3.5 rounded-full cursor-pointer flex items-center gap-2" aria-label="Instagram @pawsomepetsuae">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        @pawsomepetsuae
+      </a>
+      <a href="https://facebook.com/pawsomepetsuae" target="_blank" rel="noopener noreferrer"
+        class="btn-outline text-white/80 font-semibold px-7 py-3.5 rounded-full cursor-pointer flex items-center gap-2" aria-label="Facebook pawsomepetsuae">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        Facebook
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+  FOOTER
+════════════════════════════════════════ -->
+<footer class="bg-primary border-t border-white/[0.06] py-14 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="bg-white rounded-xl px-3 py-1.5 inline-block mb-4">
+          <img
+            src="https://static.wixstatic.com/media/77d6b2_ec59702853114dcbb604bfbf29e625b9~mv2.png"
+            alt="Pawsome Pets" class="h-8 w-auto"
+            loading="lazy"
+          />
+        </div>
+        <p class="text-white/40 text-sm leading-relaxed max-w-sm mb-4">
+          International pet relocation, luxury cattery & premium boutique. Moving your world, around the world — with love, expertise, and IPATA certification.
+        </p>
+        <div class="flex gap-3">
+          <a href="https://instagram.com/pawsomepetsuae" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 glass-purple rounded-xl flex items-center justify-center hover:bg-purple/30 transition-colors cursor-pointer">
+            <svg class="w-4 h-4 text-purple-lt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://facebook.com/pawsomepetsuae" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 glass-purple rounded-xl flex items-center justify-center hover:bg-purple/30 transition-colors cursor-pointer">
+            <svg class="w-4 h-4 text-purple-lt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <p class="text-white font-semibold text-sm mb-4 uppercase tracking-wide">Services</p>
+        <nav><ul class="space-y-2.5">
+          <li><a href="#services" class="text-white/40 hover:text-purple-lt text-sm transition-colors cursor-pointer">Pet Relocation</a></li>
+          <li><a href="#services" class="text-white/40 hover:text-purple-lt text-sm transition-colors cursor-pointer">Pet Taxi</a></li>
+          <li><a href="#pawtery"  class="text-white/40 hover:text-purple-lt text-sm transition-colors cursor-pointer">The Pawtery</a></li>
+          <li><a href="#shop"     class="text-white/40 hover:text-purple-lt text-sm transition-colors cursor-pointer">Premium Boutique</a></li>
+          <li><a href="#services" class="text-white/40 hover:text-purple-lt text-sm transition-colors cursor-pointer">Travel Accessories</a></li>
+        </ul></nav>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="text-white font-semibold text-sm mb-4 uppercase tracking-wide">Contact</p>
+        <address class="not-italic space-y-2.5">
+          <p><a href="tel:+971504659127" class="text-white/40 hover:text-purple-lt text-sm transition-colors cursor-pointer">+971 50 465 9127 (Relocation)</a></p>
+          <p><a href="tel:+971504679127" class="text-white/40 hover:text-purple-lt text-sm transition-colors cursor-pointer">+971 50 467 9127 (Pawtery)</a></p>
+          <p><a href="mailto:yourworld@pawsomepets.ae" class="text-white/40 hover:text-purple-lt text-sm transition-colors cursor-pointer">yourworld@pawsomepets.ae</a></p>
+          <p class="text-white/40 text-xs leading-relaxed pt-1">GF 09 · South Village · Emaar South<br/>Dubai, UAE · 10 AM – 10 PM</p>
+        </address>
+      </div>
+
+    </div>
+
+    <div class="border-t border-white/[0.06] pt-7 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-white/22 text-xs">© 2024 Pawsome Pets LLC. All rights reserved.</p>
+      <p class="text-white/22 text-xs">DED 912211 · TRN 100471064400003 · MOCCAE DXB-AWD-04-1625641</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 right-6 z-[100] hidden" role="alert" aria-live="polite">
+  <div class="glass-dark rounded-2xl p-4 pr-5 flex items-center gap-3" style="border:1px solid rgba(107,63,160,.4); box-shadow:0 8px 40px rgba(0,0,0,.4); animation: slideIn .3s ease;">
+    <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(52,211,153,.15); border:1px solid rgba(52,211,153,.3);">
+      <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div>
+      <p class="text-white font-semibold text-sm">You're in the pack!</p>
+      <p class="text-white/50 text-xs mt-0.5" id="toast-msg">Your 10% off code is on its way.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('hidden') === false;
+    menuBtn.setAttribute('aria-expanded', isOpen);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal, .reveal-l, .reveal-r');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.remove('hidden');
+    setTimeout(() => t.classList.add('hidden'), 5000);
+  }
+
+  // Forms
+  function handleSignup(e) {
+    e.preventDefault();
+    const input = e.target.querySelector('input[type=email]');
+    showToast('Code on its way to ' + input.value + ' — see you in-store!');
+    input.value = '';
+  }
+</script>
+
+</body>
+</html>
